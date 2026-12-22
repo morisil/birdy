@@ -69,12 +69,17 @@ function paintGround(R, rr) {
   for (let i = 0; i < 4; i++) { c.fillStyle = INK; c.beginPath(); c.roundRect(GARDEN.x - 124, GARDEN.y - 84 + i * 42, 248, 30, 14); c.fill(); c.fillStyle = '#7a4a4a'; c.beginPath(); c.roundRect(GARDEN.x - 120, GARDEN.y - 81 + i * 42, 240, 23, 11); c.fill(); }
   // ponds
   for (const p of PONDS) { const ice = regionAt(p.x, p.y) === 'frost'; disc(p.x, p.y, p.r + 16, 'rgba(50,18,60,.35)', .9); disc(p.x, p.y, p.r + 7, INK, .9); disc(p.x, p.y, p.r + 1, ice ? '#d5ecfa' : '#2f8a96', .9); disc(p.x + 6, p.y + 8, p.r * .8, ice ? '#e9f6ff' : '#46a9ab', .84); for (let i = 0; i < 5; i++) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 4; const x = p.x + rr(-.5, .5) * p.r, y = p.y + rr(-.5, .5) * p.r; c.beginPath(); c.moveTo(x - 16, y); c.lineTo(x + 16, y); c.stroke(); } if (!ice) for (let i = 0; i < 3; i++) { const a = rr(0, TAU), x = p.x + Math.cos(a) * p.r * .68, y = p.y + Math.sin(a) * p.r * .58; c.fillStyle = '#7fb556'; c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.arc(x, y, 17, .4, TAU); c.closePath(); c.fill(); c.stroke(); } }
-  // ritual circles in the camps and the court
-  const ritual = (x, y, r, col) => { disc(x, y, r, 'rgba(40,10,45,.5)'); c.strokeStyle = col; c.lineWidth = 9; for (const k of [.93, .5]) { c.beginPath(); c.arc(x, y, r * k, 0, TAU); c.stroke(); } c.lineWidth = 6; c.beginPath(); for (let i = 0; i <= 7; i++) { const a = -TAU / 4 + i * 3 / 7 * TAU; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * .93, y + Math.sin(a) * r * .93); } c.stroke(); };
-  for (const k of Object.values(CAMPS)) ritual(k.x, k.y, k.r, 'rgba(232,67,63,.55)');
+  // old stump rings in the camps and the court: wobbly growth rings, a few cracks, and a wreath of leaves
+  const stump = (x, y, r, col) => {
+    disc(x, y, r, 'rgba(40,10,45,.5)'); c.strokeStyle = c.fillStyle = col; const wob = (a, k) => r * k * (1 + .035 * Math.sin(a * 3 + k * 9) + .02 * Math.sin(a * 7 + k * 4));
+    for (const k of [.12, .24, .37, .51, .66, .8]) { c.lineWidth = k > .7 ? 8 : 5; c.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * TAU, q = wob(a, k); c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); } c.stroke(); }
+    c.lineWidth = 5; for (const [a, k0, k1] of [[.5, .37, .8], [1.9, .24, .6], [3.3, .51, .8], [4.4, .3, .8], [5.6, .6, .8]]) { c.beginPath(); c.moveTo(x + Math.cos(a) * r * k0, y + Math.sin(a) * r * k0); c.lineTo(x + Math.cos(a + .07) * r * (k0 + k1) / 2, y + Math.sin(a + .07) * r * (k0 + k1) / 2); c.lineTo(x + Math.cos(a) * r * k1, y + Math.sin(a) * r * k1); c.stroke(); }
+    for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; c.beginPath(); c.ellipse(x + Math.cos(a) * r * .92, y + Math.sin(a) * r * .92, r * .058, r * .022, a + Math.PI / 2 + (i % 2 ? .55 : -.55), 0, TAU); c.fill(); }
+  };
+  for (const k of Object.values(CAMPS)) stump(k.x, k.y, k.r, 'rgba(232,67,63,.55)');
   disc(COURT.x, COURT.y, 470, '#3b1631');
   for (let i = 0; i < 26; i++) for (let j = 0; j < 26; j++) { const x = COURT.x - 468 + i * 36, y = COURT.y - 468 + j * 36; if (Math.hypot(x + 17 - COURT.x, y + 17 - COURT.y) < 440) { c.fillStyle = (i + j) % 2 ? '#6e2c4c' : '#572140'; c.fillRect(x + 1.5, y + 1.5, 33, 33); } }
-  ritual(COURT.x, COURT.y, 400, 'rgba(232,184,74,.6)');
+  stump(COURT.x, COURT.y, 400, 'rgba(232,184,74,.6)');
   for (const f of Object.values(FRIENDS)) if (f.type === 'duel') { c.strokeStyle = 'rgba(255,244,228,.6)'; c.lineWidth = 7; c.setLineDash([34, 22]); c.beginPath(); c.arc(f.x, f.y, 250, 0, TAU); c.stroke(); c.setLineDash([]); }
   World.ground = cv;
   const m = document.createElement('canvas'); m.width = 320; m.height = 240; const mc = m.getContext('2d'); mc.drawImage(cv, 0, 0, 320, 240);

@@ -170,7 +170,8 @@ function critter(c, s, o = {}) {
 const HATS = {
   crown(c) { shape(c, '#e8b84a', poly(-17, -64, -21, -86, -9, -75, 1, -92, 11, -75, 23, -86, 19, -64), { shade: 3 }); shape(c, '#d92b3f', oval(1, -71, 3.6, 4.4), { lw: 2 }); },
   leaf(c) { shape(c, '#5fae57', c => { c.moveTo(0, -66); c.quadraticCurveTo(-4, -84, 16, -86); c.quadraticCurveTo(18, -70, 0, -66); }); },
-  mitre(c, s) { shape(c, s.cloth, c => { c.moveTo(-15, -62); c.quadraticCurveTo(-18, -84, 1, -101); c.quadraticCurveTo(21, -84, 18, -62); c.quadraticCurveTo(1, -68, -15, -62); }, { shade: 4 }); shape(c, '#f7efe2', oval(1, -80, 7, 4.6), { lw: 2 }); shape(c, '#d92b3f', oval(1, -80, 2.4, 3.4), { lw: 0 }); },
+  cap(c) { shape(c, '#d4508c', c => { c.moveTo(-31, -61); c.bezierCurveTo(-30, -101, 32, -101, 33, -61); c.quadraticCurveTo(1, -71, -31, -61); }, { shade: 5 }); for (const [x, y, r] of [[-15, -74, 4.4], [2, -82, 5.4], [18, -72, 3.8]]) shape(c, '#ffd6ec', oval(x, y, r, r * .85), { lw: 0 }); },
+  lily(c) { shape(c, '#6fae5a', c => { c.moveTo(-33, -62); c.quadraticCurveTo(-28, -76, 1, -77); c.quadraticCurveTo(31, -76, 35, -62); c.quadraticCurveTo(20, -68, 14, -62); c.quadraticCurveTo(-8, -69, -33, -62); }, { shade: 4 }); for (const [a, col] of [[-.9, '#ff9db0'], [.9, '#ff9db0'], [-.45, '#ffc3d0'], [.45, '#ffc3d0'], [0, '#ffe3ea']]) { c.save(); c.translate(1, -75); c.rotate(a); shape(c, col, oval(0, -9, 5, 10), { lw: 2.2 }); c.restore(); } shape(c, '#ffd166', oval(1, -77, 4, 3), { lw: 1.6 }); },
   flower(c) { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; shape(c, '#ffd3e0', oval(-14 + Math.cos(a) * 5, -64 + Math.sin(a) * 5, 4, 4), { lw: 1.8 }); } shape(c, '#ffb02e', oval(-14, -64, 3, 3), { lw: 1.5 }); },
 };
 

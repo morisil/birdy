@@ -50,16 +50,16 @@ const E = { // ordinary masked enemies
 
 const CAMPS = {
   glow: { name: 'Glowcap Wood', x: 620, y: 3020, r: 350, mobs: ['vole', 'moth', 'frog'], waves: [['vole', 'vole', 'vole', 'moth'], ['frog', 'frog', 'vole', 'vole'], ['frog', 'frog', 'moth', 'moth', 'vole']],
-    boss: { name: 'Mother Dust', hp: 860, spd: 120, moves: ['ring', 'orb', 'blink', 'rain'], r: 34, spec: { kind: 'moth', body: '#d9c8f0', belly: '#ff9ccb', dark: '#8b4bc4', wear: 'robe', cloth: '#3b1c5a', hat: 'mitre', size: 1.6 } },
+    boss: { name: 'Madame Dust', hp: 860, spd: 120, moves: ['ring', 'orb', 'blink', 'rain'], r: 34, spec: { kind: 'moth', body: '#d9c8f0', belly: '#ff9ccb', dark: '#8b4bc4', wear: 'robe', cloth: '#3b1c5a', hat: 'cap', size: 1.6 } },
     hail: 'Sleep, little bird. The spores will tuck you in.', bye: 'The buzzing… it stopped. Was I… hurting them?' },
   marsh: { name: 'Lantern Marsh', x: 4180, y: 3020, r: 350, mobs: ['frog', 'vole', 'crow'], waves: [['frog', 'frog', 'vole', 'vole'], ['frog', 'crow', 'crow', 'vole'], ['frog', 'frog', 'crow', 'boar', 'boar']],
-    boss: { name: 'Bishop Gulp', hp: 940, spd: 95, moves: ['leap', 'ring', 'leap', 'fan'], r: 38, spec: { kind: 'frog', body: '#86a84f', belly: '#e6e49a', dark: '#4b6b35', wear: 'robe', cloth: '#6b1f2e', hat: 'mitre', size: 1.7 } },
-    hail: 'I swallowed the moon once. You will be a snack.', bye: 'Oh dear. I only ever wanted to sing in the choir.' },
+    boss: { name: 'Granny Mire', hp: 940, spd: 95, moves: ['leap', 'ring', 'leap', 'fan'], r: 38, spec: { kind: 'cat', body: '#7f9a6a', belly: '#e9ecc0', dark: '#4a6248', inner: '#e7a9a0', wear: 'robe', cloth: '#5b4a35', trim: '#b9d768', hat: 'lily', size: 1.65 } },
+    hail: 'Nine lives I have had, chick. You may borrow none.', bye: 'Oh, my old bones. I was only ever meant to be napping.' },
   ember: { name: 'Ember Ridge', x: 4180, y: 560, r: 350, mobs: ['boar', 'vole', 'bat'], waves: [['bat', 'bat', 'vole', 'vole'], ['boar', 'boar', 'bat'], ['boar', 'boar', 'bat', 'moth', 'moth']],
-    boss: { name: 'Brother Wick', hp: 940, spd: 125, moves: ['charge', 'rain', 'charge', 'fan'], r: 38, spec: { kind: 'ram', body: '#e8ddd6', belly: '#fff6ee', dark: '#4b3946', horn: '#d9a066', wear: 'robe', cloth: '#b8322f', hat: null, size: 1.65 } },
+    boss: { name: 'Old Wick', hp: 940, spd: 125, moves: ['charge', 'rain', 'charge', 'fan'], r: 38, spec: { kind: 'ram', body: '#e8ddd6', belly: '#fff6ee', dark: '#4b3946', horn: '#d9a066', wear: 'robe', cloth: '#b8322f', hat: null, size: 1.65 } },
     hail: 'All kindling believes it is a tree.', bye: 'It is so quiet without the mask. Thank you, spark.' },
   frost: { name: 'Frostpine Heights', x: 620, y: 560, r: 350, mobs: ['crow', 'bat', 'boar'], waves: [['crow', 'crow', 'bat', 'bat'], ['boar', 'crow', 'crow', 'moth'], ['boar', 'crow', 'bat', 'bat', 'moth']],
-    boss: { name: 'Sister Rime', hp: 900, spd: 150, moves: ['fan', 'blink', 'spin', 'leap'], r: 34, spec: { kind: 'rabbit', body: '#dbeaf7', belly: '#ffffff', dark: '#8fb2cf', inner: '#9fc6e8', wear: 'robe', cloth: '#26466e', size: 1.55 } },
+    boss: { name: 'Lady Rime', hp: 900, spd: 150, moves: ['fan', 'blink', 'spin', 'leap'], r: 34, spec: { kind: 'rabbit', body: '#dbeaf7', belly: '#ffffff', dark: '#8fb2cf', inner: '#9fc6e8', wear: 'robe', cloth: '#26466e', size: 1.55 } },
     hail: 'Hold still. It only hurts until you are numb.', bye: 'I can feel my paws again. They are… warm.' },
 };
 const KING = { name: 'The Hollow King', hp: 2300, spd: 130, r: 44, moves: ['charge', 'fan', 'slam'], spec: { kind: 'deer', body: '#6b4a5e', belly: '#b08a94', dark: '#3d2438', inner: '#a06a7c', horn: '#f7efe2', wear: 'robe', cloth: '#2b1030', trim: '#e8b84a', hat: 'crown', size: 2 } };
